@@ -19,7 +19,7 @@ h1{font-size:clamp(48px,6.45vw,108px);font-weight:550;line-height:1;letter-spaci
 #launch:after{content:"→";font-size:23px;line-height:1;font-weight:400}
 #launch:hover{background:#ffdfaa}#launch:focus-visible,#go:focus-visible{outline:2px solid #fff;outline-offset:7px}#launch:disabled{opacity:.79;cursor:progress}#launch:disabled:after{content:"";width:17px;height:17px;border-radius:50%;border:2px solid #aeb8ad;border-top-color:#163a29;animation:rotate 1s linear infinite}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.keys{display:grid;grid-template-columns:78px auto;gap:10px 12px;font-size:15px;align-items:center;color:#eef0ec}
+.keys{display:grid;grid-template-columns:78px auto;gap:8px 12px;font-size:15px;align-items:center;color:#eef0ec}
 .keys span{display:flex;gap:5px}
 kbd{display:inline-block;min-width:30px;line-height:25px;padding:0 6px;border-radius:6px;border:1px solid #ffffff5e;background:#ffffff13;color:white;font-family:inherit;font-size:13px;font-weight:600;text-align:center;box-shadow:0 1px 3px #0001}
 .arrows kbd{font-size:17px;line-height:24px}
@@ -38,8 +38,8 @@ kbd{display:inline-block;min-width:30px;line-height:25px;padding:0 6px;border-ra
 #guide{position:fixed;left:4vw;bottom:calc(5vh + 100px);padding:8px 12px;border-radius:20px;background:#1f2423ce;color:#ffe1b3;font-size:14px}
 #touch{display:none}
 @media(max-width:720px),(pointer:coarse){#touch{display:block;color:#ffdfaa;font-size:14px;margin-top:15px}#menu{background:linear-gradient(90deg,#0e181ce0,#0e181c70)}#game{background-position:66% 52%}#go{width:max-content;max-width:90%}#go small{display:none}}
-@media(max-height:700px){#menu{padding-block:20px}main{padding:12px 0}h1{font-size:clamp(42px,8vh,64px);margin-bottom:6px}#label{margin-bottom:16px}.keys{gap:5px 9px}#launch{margin-top:17px;padding:12px 26px}}
-@media(max-height:500px){#menu{padding:12px 5vw;align-content:start}.keys{grid-template-columns:68px minmax(100px,156px) 68px minmax(100px,156px)}h1{font-size:36px;margin:4px 0}#label{font-size:14px;margin-bottom:12px}.keys{font-size:14px;gap:3px 6px}#launch{margin-top:14px;padding:10px 19px}#footer{font-size:11px}}
+@media(max-height:780px){#menu{padding-block:20px}main{padding:12px 0}h1{font-size:clamp(42px,8vh,64px);margin-bottom:6px}#label{margin-bottom:16px}.keys{gap:5px 9px}#launch{margin-top:17px;padding:12px 26px}}
+@media(max-height:560px){#menu{padding:12px 5vw;align-content:start}.keys{grid-template-columns:68px minmax(100px,185px) 68px minmax(100px,185px)}h1{font-size:36px;margin:4px 0}#label{font-size:14px;margin-bottom:12px}.keys{font-size:14px;gap:3px 6px}#launch{margin-top:14px;padding:10px 19px}#footer{font-size:11px}}
 @media(max-height:500px) and (max-width:640px){.keys{grid-template-columns:72px auto}#menu{align-items:flex-start}}
 </style></head>
 <body><div id="game"></div>
@@ -49,21 +49,23 @@ kbd{display:inline-block;min-width:30px;line-height:25px;padding:0 6px;border-ra
 <main><h1>Серпантин</h1><p id="label">Спуск к океану · 354 м</p>
 <div class="keys">
 <span class="arrows"><kbd>←</kbd><kbd>→</kbd></span><div>Переносить вес</div>
-<span class="arrows"><kbd>↑</kbd></span><div>Пригнуться для разгона</div>
+<span class="arrows"><kbd>↑</kbd></span><div>Низкая стойка</div>
 <span class="arrows"><kbd>↓</kbd></span><div>Тормозить ногой</div>
+<span><kbd>Shift</kbd></span><div>Тормозить воздухом</div>
+<span><kbd>F</kbd></span><div>Поворот на шайбе</div>
 <span><kbd>Пробел</kbd></span><div>Короткий слайд</div>
 <span><kbd>C</kbd></span><div>Сменить камеру</div>
-<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза и новый старт</div>
+<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза и рестарт</div>
 <span><kbd>H</kbd><kbd>M</kbd></span><div>Показатели и звук</div>
 <span><kbd>B</kbd></span><div><button id="assist" aria-pressed="true" title="Переключить помощь при повороте">Баланс включён</button></div>
 </div>
 <div id="touch">Для заезда нужна клавиатура и компьютер с WebGL 2.</div>
 <button id="launch">Выйти на старт</button>
 </main>
-<footer id="footer"><span>Версия <b id="release">0.1.1</b> <i></i> ПК <i></i> WebGL 2</span><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a></footer>
+<footer id="footer"><span>Версия <b id="release">0.2.0</b> <i></i> ПК <i></i> WebGL 2</span><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a></footer>
 </div>
 <button id="go" hidden><kbd>Enter</kbd> Начать спуск <small>Первый поворот налево</small></button>
 <div id="notice" role="status" hidden></div>
 <div id="hud" hidden><div id="guide" hidden></div><div><span id="speed">27</span><span class="small"> км/ч</span></div><div id="course"><div id="line"></div></div><span id="meters" class="small">0 м</span><span id="view"></span></div>
-<script defer src="./game.js?v=0.1.1-71321a54"></script>
+<script defer src="./game.js?v=0.2.0-78ba5c78"></script>
 </body></html>

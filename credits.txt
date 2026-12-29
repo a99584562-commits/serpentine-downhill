@@ -33,6 +33,12 @@ _earthbound_ — RAH_Flapping_Fabric_2.flac
 https://freesound.org/people/_earthbound_/sounds/57279/
 mbezzola — Skateboard_Skate_schlittert.wav, временный звук скольжения
 https://freesound.org/people/mbezzola/sounds/105081/
+loganzsound — Plastic Trash Impact, касание пластика
+https://freesound.org/people/loganzsound/sounds/850722/
+snoezel — ground texture, удар об обочину
+https://freesound.org/people/snoezel/sounds/368258/
+bmacphail — Tent Fabric Blow in Heavy Wind, дополнительный слой ткани
+https://freesound.org/people/bmacphail/sounds/569539/
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Three.js
