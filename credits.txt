@@ -1,0 +1,60 @@
+Серпантин
+Пробный спуск для компьютеров с WebGL 2
+
+Райдер, риг, экипировка, дека, траектория трассы, динамика и освещение
+созданы для проекта. На стартовой странице показан художественный концепт.
+В заезде используются 3D-модели. Это тестовая версия в разработке.
+
+Основа анатомии
+Графические данные MakeHuman Community и MPFB, CC0 1.0.
+Data Collection AB, Joel Palmius, Jonas Hauquier.
+https://static.makehumancommunity.org/about/license.html
+https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data
+
+Поверхности и материалы
+Poly Haven, CC0 1.0
+https://polyhaven.com/a/aerial_asphalt_01
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/clean_asphalt
+https://polyhaven.com/a/rock_face_03
+https://polyhaven.com/a/rock_ground_02
+https://polyhaven.com/a/dry_ground_rocks
+https://polyhaven.com/license
+
+Звук
+Использованы обработанные фрагменты полевых записей Freesound, CC0 1.0.
+Громкость, тембр и скорость воспроизведения зависят от движения райдера.
+
+bruno.auzet — skate board rolling
+https://freesound.org/people/bruno.auzet/sounds/836284/
+richwise — Windy clifftop
+https://freesound.org/people/richwise/sounds/640562/
+_earthbound_ — RAH_Flapping_Fabric_2.flac
+https://freesound.org/people/_earthbound_/sounds/57279/
+mbezzola — Skateboard_Skate_schlittert.wav, временный звук скольжения
+https://freesound.org/people/mbezzola/sounds/105081/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Three.js
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

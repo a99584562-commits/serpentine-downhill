@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a1a"><meta name="robots" content="noindex,nofollow">
+<title>Серпантин · Спуск к океану</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body,#game{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#1b2926;color:#fffbf2;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}canvas{width:100%;height:100%;display:block}
+#game{position:fixed;inset:0;background:#172021 url(./cover.png) 61% 52% / cover no-repeat}
+body.riding #game{background:#101618}
+#menu{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;align-items:center;padding:clamp(23px,6vh,82px) 7vw clamp(18px,5vh,54px);overflow:auto;background:linear-gradient(90deg,rgba(8,15,16,.91),rgba(8,15,16,.61) 30%,rgba(8,15,16,.02) 67%),linear-gradient(0deg,#070d1382,transparent 19%)}
+#mark{display:flex;align-items:center;gap:12px;width:max-content;color:#fff4db;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+#mark svg{flex:none}
+main{width:min(87vw,550px);padding:24px 0}
+h1{font-size:clamp(48px,6.45vw,108px);font-weight:550;line-height:1;letter-spacing:-.061em;text-wrap:balance;margin:0 0 15px}
+#label{font-weight:430;font-size:clamp(16px,1.52vw,22px);color:#e1e2dd;margin:0 0 30px}
+#launch{border:0;border-radius:4em;display:inline-flex;align-items:center;justify-content:space-between;gap:2em;padding:16px 27px;font:inherit;font-weight:620;background:#f9f4e3;color:#19352b;cursor:pointer;margin-top:30px}
+#launch:after{content:"→";font-size:23px;line-height:1;font-weight:400}
+#launch:hover{background:#ffdfaa}#launch:focus-visible,#go:focus-visible{outline:2px solid #fff;outline-offset:7px}#launch:disabled{opacity:.79;cursor:progress}#launch:disabled:after{content:"";width:17px;height:17px;border-radius:50%;border:2px solid #aeb8ad;border-top-color:#163a29;animation:rotate 1s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.keys{display:grid;grid-template-columns:78px auto;gap:10px 12px;font-size:15px;align-items:center;color:#eef0ec}
+.keys span{display:flex;gap:5px}
+kbd{display:inline-block;min-width:30px;line-height:25px;padding:0 6px;border-radius:6px;border:1px solid #ffffff5e;background:#ffffff13;color:white;font-family:inherit;font-size:13px;font-weight:600;text-align:center;box-shadow:0 1px 3px #0001}
+.arrows kbd{font-size:17px;line-height:24px}
+#footer{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:#e5e6debf}
+#footer>span{display:flex;gap:10px;align-items:center}
+#footer i{width:4px;height:4px;background:currentColor;border-radius:50%}#footer a{color:inherit;text-underline-offset:3px}
+#hud{position:fixed;bottom:5vh;left:4vw;text-shadow:0 1px 5px #000b;pointer-events:none;display:grid;gap:0;line-height:1.1}
+#speed{font-weight:550;font-size:46px;letter-spacing:-.06em}.small{font-size:14px}
+#view{position:fixed;right:4vw;bottom:5vh;font-size:13px;font-weight:550}
+#course{height:2px;background:#ffffff55;width:116px;margin:9px 0}
+#line{background:#fff;width:100%;height:100%;transform-origin:0 50%}
+#go{color:#fffbf2;background:#101917e6;box-shadow:0 5px 25px #0e162339;border:1px solid #ffffff3d;border-radius:30px;position:fixed;left:50%;top:9%;translate:-50% 0;padding:13px 22px;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer;font:550 16px/1.2 inherit;font-family:inherit;font-size:16px}
+#go small{font-size:13px;opacity:.72}
+#notice{position:fixed;left:50%;top:6%;translate:-50% 0;border-radius:30px;padding:8px 18px;font-size:14px;background:#101917dd}
+#touch{display:none}
+@media(max-width:720px),(pointer:coarse){#touch{display:block;color:#ffdfaa;font-size:14px;margin-top:15px}#menu{background:linear-gradient(90deg,#0e181ce0,#0e181c70)}#game{background-position:66% 52%}#go{width:max-content;max-width:90%}#go small{display:none}}
+@media(max-height:700px){#menu{padding-block:20px}main{padding:12px 0}h1{font-size:clamp(42px,8vh,64px);margin-bottom:6px}#label{margin-bottom:16px}.keys{gap:5px 9px}#launch{margin-top:17px;padding:12px 26px}}
+@media(max-height:500px){#menu{padding:12px 5vw;align-content:start}h1{font-size:36px;margin:4px 0}#label{font-size:14px;margin-bottom:12px}.keys{font-size:14px;gap:3px 6px}#launch{margin-top:14px;padding:10px 19px}#footer{font-size:11px}}
+</style></head>
+<body><div id="game"></div>
+<div id="menu"><div id="mark">
+<svg width="51" height="32" viewBox="0 0 51 32" fill="none" aria-hidden="true"><path d="M1 22Q13 7 28 17T50 12M1 27Q13 12 28 22T50 17" stroke="currentColor" stroke-width="2.1"/><path d="M14 10a10 10 0 0 1 19 3.2" stroke="#f6bf80" stroke-width="2.1"/></svg>
+<span>Пробный заезд</span></div>
+<main><h1>Серпантин</h1><p id="label">Спуск к океану · 354 м</p>
+<div class="keys">
+<span class="arrows"><kbd>←</kbd><kbd>→</kbd></span><div>Переносить вес</div>
+<span class="arrows"><kbd>↑</kbd></span><div>Пригнуться для разгона</div>
+<span><kbd>Пробел</kbd></span><div>Тормозить скольжением</div>
+<span><kbd>C</kbd></span><div>Сменить камеру</div>
+<span><kbd>P</kbd><kbd>R</kbd></span><div>Пауза и новый старт</div>
+<span><kbd>H</kbd><kbd>M</kbd></span><div>Показатели и звук</div>
+</div>
+<div id="touch">Для заезда нужна клавиатура и компьютер с WebGL 2.</div>
+<button id="launch">Выйти на старт</button>
+</main>
+<footer id="footer"><span>Версия <b id="release">0.1.0</b> <i></i> ПК <i></i> WebGL 2</span><a href="./credits.txt" target="_blank" rel="noopener">Материалы и звук</a></footer>
+</div>
+<button id="go" hidden><kbd>Enter</kbd> Начать спуск <small>Первый поворот налево</small></button>
+<div id="notice" role="status" hidden></div>
+<div id="hud" hidden><div><span id="speed">27</span><span class="small"> км/ч</span></div><div id="course"><div id="line"></div></div><span id="meters" class="small">0 м</span><span id="view"></span></div>
+<script defer src="./game.js?v=0.1.0-64e05ab7"></script>
+</body></html>
