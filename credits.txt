@@ -17,6 +17,10 @@ https://polyhaven.com/a/aerial_asphalt_01
 https://polyhaven.com/a/asphalt_02
 https://polyhaven.com/a/clean_asphalt
 https://polyhaven.com/a/rock_face_03
+https://polyhaven.com/a/rock_face_02
+https://polyhaven.com/a/rock_07
+https://polyhaven.com/a/industrial_sunset_puresky
+https://polyhaven.com/a/sunflowers_puresky
 https://polyhaven.com/a/rock_ground_02
 https://polyhaven.com/a/dry_ground_rocks
 https://polyhaven.com/license
